@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120b18">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Un pequeño sitio hecho con calma.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Para Micaela</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <div class="progresso" aria-hidden="true"><span id="barra"></span></div>
+
+  <!-- ============ PORTADA ============ -->
+  <div class="portada" id="portada">
+    <div class="portada-brilho" aria-hidden="true"></div>
+    <div class="portada-conteudo">
+      <div class="selo" aria-hidden="true">💌</div>
+      <p class="portada-para">Para</p>
+      <h1 class="portada-nome" id="portada-nome">Micaela</h1>
+      <p class="portada-sub" id="portada-sub"></p>
+      <button class="botao-principal" id="abrir" type="button">
+        <span id="abrir-texto">Abrir</span>
+      </button>
+      <p class="portada-dica">Tocá para empezar ✨</p>
+    </div>
+  </div>
+
+  <main id="principal">
+
+    <!-- ============ NOSSA HISTÓRIA ============ -->
+    <section class="secao" id="sec-historia">
+      <header class="secao-topo aparece">
+        <span class="etiqueta" id="historia-etiqueta"></span>
+        <h2 id="historia-titulo"></h2>
+        <p class="secao-sub" id="historia-sub"></p>
+      </header>
+      <ol class="linha-tempo" id="historia-lista"></ol>
+    </section>
+
+    <!-- ============ COSAS QUE ME GUSTAN ============ -->
+    <section class="secao" id="sec-gostos">
+      <header class="secao-topo aparece">
+        <span class="etiqueta" id="gostos-etiqueta"></span>
+        <h2 id="gostos-titulo"></h2>
+        <p class="secao-sub" id="gostos-sub"></p>
+      </header>
+      <div class="grade-cartoes" id="gostos-lista"></div>
+      <p class="dica-toque aparece">Tocá cada tarjeta 👆</p>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section class="secao" id="sec-quiz">
+      <header class="secao-topo aparece">
+        <span class="etiqueta" id="quiz-etiqueta"></span>
+        <h2 id="quiz-titulo"></h2>
+        <p class="secao-sub" id="quiz-sub"></p>
+      </header>
+      <div class="quiz aparece" id="quiz-caixa"></div>
+    </section>
+
+    <!-- ============ PERGUNTAS ============ -->
+    <section class="secao" id="sec-perguntas">
+      <header class="secao-topo aparece">
+        <span class="etiqueta" id="perguntas-etiqueta"></span>
+        <h2 id="perguntas-titulo"></h2>
+        <p class="secao-sub" id="perguntas-sub"></p>
+      </header>
+      <form class="perguntas aparece" id="perguntas-form" autocomplete="off"></form>
+      <div class="acoes aparece">
+        <button class="botao-principal" id="enviar-whats" type="button">Mandarme todo por WhatsApp</button>
+        <button class="botao-fantasma" id="copiar" type="button">Copiar respuestas</button>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ CARTA ============ -->
+    <section class="secao" id="sec-carta">
+      <header class="secao-topo aparece">
+        <span class="etiqueta" id="carta-etiqueta"></span>
+        <h2 id="carta-titulo"></h2>
+      </header>
+      <button class="carta-selo aparece" id="carta-selo" type="button">
+        <span class="carta-selo-icone" aria-hidden="true">✉️</span>
+        <span id="carta-selo-texto">Abrir la carta</span>
+      </button>
+      <article class="carta" id="carta-corpo" aria-hidden="true"></article>
+    </section>
+
+    <!-- ============ FINAL ============ -->
+    <section class="secao final" id="sec-final">
+      <h2 class="final-titulo aparece" id="final-titulo"></h2>
+      <p class="secao-sub aparece" id="final-sub"></p>
+      <button class="coracao aparece" id="coracao" type="button" aria-label="Mandar un cariño">💗</button>
+      <p class="final-extra" id="final-extra" role="status" aria-live="polite"></p>
+      <p class="assinatura">hecho a mano · 2026</p>
+    </section>
+
+  </main>
+
+  <!-- ============ HOJA (bottom sheet) ============ -->
+  <div class="folha-fundo" id="folha-fundo" hidden></div>
+  <div class="folha" id="folha" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="folha-titulo">
+    <div class="folha-puxador" aria-hidden="true"></div>
+    <div class="folha-emoji" id="folha-emoji" aria-hidden="true"></div>
+    <h3 class="folha-titulo" id="folha-titulo"></h3>
+    <p class="folha-texto" id="folha-texto"></p>
+    <button class="botao-fantasma" id="folha-fechar" type="button">Cerrar</button>
+  </div>
+
+  <canvas id="confete" aria-hidden="true"></canvas>
+
+  <noscript>
+    <p style="padding:24px;color:#fff;text-align:center">
+      Necesitás activar JavaScript para ver este sitio 💌
+    </p>
+  </noscript>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
