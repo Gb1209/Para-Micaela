@@ -21,6 +21,7 @@ Tempo estimado: **15 a 20 minutos**. Não precisa saber programar.
 | **Perguntas** | Ela responde no celular e manda tudo pra você por WhatsApp |
 | **Carta** | Carta que fica "selada" até ela tocar em abrir |
 | **Final** | Coração que solta confete e revela uma mensagem secreta |
+| **Saudade** | Mensagem fofa no fim + pergunta "¿me extrañás?" com botão **No** que foge |
 | **Extras** | Funciona offline, dá pra "instalar" na tela inicial, vibração |
 
 Tudo em espanhol, feito pra celular, e **sem servidor ou banco de dados**.
@@ -115,6 +116,18 @@ paragrafos: [
 ```js
 { texto: "Playa", resposta: "Ya sabemos que la playa nos sienta bien." },
 ```
+
+**f) A parte da saudade (final do site)**
+
+```js
+saudade: {
+  pergunta: "¿Vos también me extrañás?",
+  ...
+```
+
+Ali estão a mensagem fofa, a pergunta e as duas respostas: o texto de quando ela
+aperta **Sí**, a provocação que aparece depois de algumas tentativas de clicar em
+**No** (`provocacao`) e quantas tentativas até ela aparecer (`fugasParaProvocar`).
 
 ---
 

@@ -770,6 +770,131 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height
 }
 
 /* =========================================================
+   SAUDADE (última parte)
+   ========================================================= */
+
+.saudade { text-align: center; }
+
+.saudade-cartao {
+  margin-top: 22px;
+  padding: 30px 22px 26px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 122, 168, .22);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,122,168,.16), transparent 60%),
+    linear-gradient(170deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+  box-shadow: var(--sombra);
+}
+
+.saudade-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 8px 18px rgba(255,122,168,.35));
+}
+
+.saudade-textos p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--texto-fraco);
+  margin-bottom: 12px;
+}
+.saudade-textos p:last-child { margin-bottom: 0; }
+
+.saudade-pergunta {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  animation: entrar .4s both;
+}
+
+.saudade-pergunta-texto {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 5.4vw, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.saudade-botoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.botao-sim {
+  flex: 1 1 auto;
+  max-width: 210px;
+  min-height: 54px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2a0a18;
+  background: linear-gradient(135deg, var(--rosa-claro), var(--rosa) 60%, #e86a9a);
+  box-shadow: 0 12px 28px rgba(255,122,168,.32), inset 0 1px 0 rgba(255,255,255,.5);
+  transition: transform .16s cubic-bezier(.2,.7,.2,1);
+  touch-action: manipulation;
+}
+.botao-sim:active { transform: scale(.96); }
+
+.botao-nao {
+  flex: 0 0 auto;
+  min-width: 92px;
+  min-height: 54px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  background: rgba(255,255,255,.05);
+  color: var(--texto-fraco);
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 3;
+  transition: transform .16s cubic-bezier(.2,.8,.2,1), background .2s, box-shadow .2s;
+  touch-action: manipulation;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* quando ele começa a fugir, ganha corpo pra não sumir no meio do texto */
+.botao-nao.fugindo {
+  background: linear-gradient(180deg, #2c1533, #1b0f22);
+  border-color: rgba(255, 182, 203, .38);
+  color: #ffe3ec;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 122, 168, .12);
+}
+
+.saudade-dica {
+  min-height: 1.3em;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: rgba(255,182,203,.75);
+}
+
+.saudade-resposta {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  animation: entrar .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.saudade-resposta-titulo {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.saudade-resposta-texto {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--texto-fraco);
+}
+
+/* =========================================================
    BOTTOM SHEET
    ========================================================= */
 

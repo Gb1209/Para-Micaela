@@ -602,7 +602,105 @@
   });
 
   /* =======================================================
-     9. PROGRESSO E ENTRADA DAS SEÇÕES
+     9. SAUDADE (botão que foge)
+     ======================================================= */
+
+  function montarSaudade() {
+    const S = C.saudade;
+
+    $("#saudade-etiqueta").textContent = S.etiqueta;
+    $("#saudade-titulo").textContent = S.titulo;
+
+    const textos = $("#saudade-textos");
+    textos.textContent = "";
+    S.paragrafos.forEach((t) => textos.appendChild(criar("p", null, t)));
+
+    $("#saudade-pergunta").textContent = S.pergunta;
+    $("#saudade-resposta-titulo").textContent = S.respostaTitulo;
+    $("#saudade-resposta-texto").textContent = S.respostaTexto;
+
+    const sim = $("#saudade-sim");
+    const nao = $("#saudade-nao");
+    const caixa = $("#saudade-caixa");
+    const resposta = $("#saudade-resposta");
+    const dica = $("#saudade-dica");
+
+    sim.textContent = S.sim;
+    nao.textContent = S.nao;
+
+    sim.addEventListener("click", () => {
+      caixa.hidden = true;
+      resposta.hidden = false;
+      $("#saudade-emoji").textContent = "💗";
+      vibrar(24);
+      soltarConfete();
+      resposta.scrollIntoView({
+        behavior: reduzirMovimento ? "auto" : "smooth",
+        block: "center"
+      });
+    });
+
+    let fugas = 0;
+    let ultimaFuga = 0;
+
+    function fugir() {
+      const agora = Date.now();
+      if (agora - ultimaFuga < 220) return;
+      ultimaFuga = agora;
+
+      /* volta pra posição original só pra medir, depois voa */
+      nao.style.transform = "none";
+      const r = nao.getBoundingClientRect();
+      const rSim = sim.getBoundingClientRect();
+      const rc = $(".saudade-cartao").getBoundingClientRect();
+
+      /* a fuga fica dentro do cartão (e da tela), pra não cair
+         em cima de outros textos */
+      const m = 14;
+      const minX = Math.max(rc.left + m, m);
+      const minY = Math.max(rc.top + m, m);
+      const maxX = Math.max(minX, Math.min(rc.right, window.innerWidth) - r.width - m);
+      const maxY = Math.max(minY, Math.min(rc.bottom, window.innerHeight) - r.height - m);
+
+      let alvoX = minX;
+      let alvoY = minY;
+
+      for (let i = 0; i < 14; i++) {
+        alvoX = minX + Math.random() * Math.max(1, maxX - minX);
+        alvoY = minY + Math.random() * Math.max(1, maxY - minY);
+
+        const encostaNoSim =
+          alvoX < rSim.right + 14 &&
+          alvoX + r.width > rSim.left - 14 &&
+          alvoY < rSim.bottom + 14 &&
+          alvoY + r.height > rSim.top - 14;
+
+        if (!encostaNoSim) break;
+      }
+
+      fugas += 1;
+      const escala = Math.max(0.55, 1 - fugas * 0.06);
+      const giro = (Math.random() * 18 - 9).toFixed(1);
+
+      if (fugas === 1) nao.classList.add("fugindo");
+
+      nao.style.transform =
+        "translate(" + (alvoX - r.left) + "px," + (alvoY - r.top) + "px) " +
+        "rotate(" + giro + "deg) scale(" + escala + ")";
+
+      if (fugas === S.fugasParaProvocar) dica.textContent = S.provocacao;
+      if (fugas > 1) vibrar(6);
+    }
+
+    nao.addEventListener("pointerenter", fugir);
+    nao.addEventListener("pointerdown", (e) => { e.preventDefault(); fugir(); });
+    nao.addEventListener("touchstart", (e) => { e.preventDefault(); fugir(); }, { passive: false });
+    nao.addEventListener("click", (e) => { e.preventDefault(); fugir(); });
+    nao.addEventListener("focus", fugir);
+  }
+
+  /* =======================================================
+     10. PROGRESSO E ENTRADA DAS SEÇÕES
      ======================================================= */
 
   let observador = null;
@@ -655,7 +753,7 @@
   }
 
   /* =======================================================
-     10. INICIALIZAÇÃO
+     11. INICIALIZAÇÃO
      ======================================================= */
 
   function iniciar() {
@@ -666,6 +764,7 @@
     montarPerguntas();
     montarCarta();
     montarFinal();
+    montarSaudade();
 
     configurarPortada();
     configurarFolha();

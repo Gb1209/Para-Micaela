@@ -197,6 +197,24 @@ const CONTEUDO = {
     toques: 4
   },
 
+  /* ---- SAUDADE (última parte do site) ---- */
+  saudade: {
+    etiqueta: "Una última cosa",
+    titulo: "Antes de que te vayas",
+    paragrafos: [
+      "Te voy a confesar algo: estos días te extrañé. Nada dramático. De esa forma tranquila en la que te acordás de alguien y te dan ganas de escribirle aunque no haya pasado nada.",
+      "Me gusta tenerte cerca. Aunque sea por el celular, aunque sea a las dos de la mañana."
+    ],
+    pergunta: "¿Vos también me extrañás?",
+    sim: "Sí, un poco",
+    nao: "No",
+    respostaTitulo: "Sabía 💗",
+    respostaTexto: "Entonces estamos igual. Y ya tenemos excusa: en enero volvemos a Cassino. Guardate un día entero para mí.",
+    provocacao: "Ese botón está roto 😌",
+    /* quantas tentativas até aparecer a provocação */
+    fugasParaProvocar: 3
+  },
+
   /* ---- WHATSAPP ----
      Número com código do país, SÓ NÚMEROS.
      Brasil: 55 + DDD + número  ->  "5551999999999"
